@@ -1,7 +1,15 @@
 import { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Polyline} from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import L from 'leaflet';
 import './App.css';
+
+const issIcon = new L.Icon({
+  iconUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d0/International_Space_Station.svg',
+  iconSize: [50, 50], // Tamaño en píxeles
+  iconAnchor: [25, 25], // El punto exacto del ícono que apunta a la coordenada (el centro)
+  popupAnchor: [0, -25] // Dónde sale el cuadrito de texto respecto al centro
+});
 
 function App() {
   const [issPosition, setIssPosition] = useState([0, 0]);
@@ -44,7 +52,8 @@ function App() {
       
       <Polyline positions={path} color="red" weight={3} />
       
-      <Marker position={issPosition}>
+      <Marker position={issPosition}
+              icon={issIcon}>
         <Popup>
           ¡La ISS está aquí!<br />
           Lat: {issPosition[0].toFixed(4)} <br />
